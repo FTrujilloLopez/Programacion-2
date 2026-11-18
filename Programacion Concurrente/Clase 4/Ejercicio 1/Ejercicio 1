@@ -1,0 +1,103 @@
+programa Ejercicio1
+procesos
+  proceso limpiarFlores(ES flores: numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      flores:= flores + 1
+  fin
+  
+  proceso limpiarPapeles(ES papeles:numero)
+  comenzar
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+      papeles:=papeles + 1
+  fin
+
+  proceso avanzarSeguro
+  variables
+    avAnt,caAnt,avSig,caSig:numero 
+  comenzar
+    avAnt:= PosAv
+    caAnt:= PosCa
+    si(avAnt = 1) & (caAnt < 100)
+      avSig:= avAnt
+      caSig:= caAnt + 1
+    sino
+      si(avAnt < 100) & (caAnt = 100)
+        avSig:= avAnt + 1
+        caSig:= caAnt
+      sino
+        si(avAnt = 100) & (caAnt > 1)
+          avSig:= avAnt
+          caSig:= caAnt -1
+        sino
+          avSig:=avAnt - 1
+          caSig:= caAnt
+    BloquearEsquina(avSig,caSig)
+    mover
+    LiberarEsquina(avAnt,caAnt)
+  fin
+areas
+  baseF: AreaP (49,50,49,50)
+  baseP: AreaP (50,49,50,49)
+  ladoIzq: AreaPC (1,1,1,100)
+  ladoSup: AreaPC (2,100,100,100)
+  ladoDer: AreaPC (100,1,100,100)
+  ladoInf: AreaPC (2,1,99,1)
+robots
+  robot robot1
+  variables
+    flores,avInicial,caInicial:numero
+  comenzar
+    avInicial:=PosAv
+    caInicial:=PosCa
+    flores:=0
+    BloquearEsquina(1,1)
+    Pos(1,1)
+    limpiarFlores(flores)
+    repetir 4
+      repetir 99 
+        avanzarSeguro
+        limpiarFlores(flores)
+      derecha
+    Pos(avInicial,caInicial)
+    LiberarEsquina(1,1)
+    Informar(flores)
+  fin
+  robot robot2
+  variables
+    papeles,avInicial,caInicial:numero
+  comenzar
+    avInicial:=PosAv
+    caInicial:=PosCa
+    papeles:=0
+    BloquearEsquina(1,1)
+    Pos(1,1)
+    limpiarPapeles(papeles)
+    repetir 4
+      repetir 99 
+        avanzarSeguro
+        limpiarPapeles(papeles)
+      derecha
+    Pos(avInicial,caInicial)
+    LiberarEsquina(1,1)
+    Informar(papeles)
+  fin
+variables
+  R1: robot1
+  R2: robot2
+comenzar
+  AsignarArea(R1, baseF) 
+  AsignarArea(R1, ladoIzq)
+  AsignarArea(R1, ladoSup)
+  AsignarArea(R1, ladoDer)
+  AsignarArea(R1, ladoInf)
+  AsignarArea(R2, baseP)
+  AsignarArea(R2, ladoIzq)
+  AsignarArea(R2, ladoSup)
+  AsignarArea(R2, ladoDer)
+  AsignarArea(R2, ladoInf)
+  Iniciar(R1, 49,50)
+  Iniciar(R2, 50,49)
+fin

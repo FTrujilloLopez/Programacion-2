@@ -1,0 +1,97 @@
+programa Ejercicio3
+procesos
+  proceso contarFlores(ES flores:numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      flores:= flores + 1
+    mientras(HayFlorEnLaBolsa)
+      depositarFlor
+  fin
+  proceso contarPapeles(ES papeles:numero)
+  comenzar
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+      papeles:= papeles + 1
+    mientras(HayPapelEnLaBolsa)
+      depositarPapel
+  fin
+  proceso recorrerEscalon(ES cantidad:numero)
+  variables
+    flores,papeles,alto:numero
+  comenzar
+    flores:=0
+    papeles:=0
+    
+    Random(alto,1,5)
+    repetir alto
+      contarFlores(flores)
+      contarPapeles(papeles)
+      mover
+    contarFlores(flores)
+    contarPapeles(papeles)
+    
+    derecha
+    mover
+    
+    si(flores > papeles)
+      cantidad:=cantidad + 1
+    
+    repetir 3
+      derecha
+  fin
+areas
+  AreaJ: AreaP (1,1,1,1)
+  Area1: AreaP (2,1,6,21)
+  Area2: AreaP (7,1,11,21)
+  Area3: AreaP (12,1,16,21)
+robots
+  robot robotsT
+  variables
+    id,cantidad:numero
+  comenzar
+    cantidad:=0
+    RecibirMensaje(id,RJ)
+    repetir 4
+      recorrerEscalon(cantidad)
+    EnviarMensaje(id,RJ)
+    EnviarMensaje(cantidad,RJ)
+  fin
+  
+  robot jefe
+  variables
+    idRecibido,total,cantE:numero
+  comenzar
+    total:=0
+    EnviarMensaje(1,R1)
+    EnviarMensaje(2,R2)
+    EnviarMensaje(3,R3)
+    
+    repetir 3 
+      RecibirMensaje(idRecibido,*)
+      si(idRecibido = 1)
+        RecibirMensaje(cantE,R1)
+        total:=total + cantE
+      sino
+        si(idRecibido = 2)
+          RecibirMensaje(cantE,R2)
+          total:=total + cantE
+        sino
+          RecibirMensaje(cantE,R3)
+          total:=total + cantE
+          
+    Informar(total)
+  fin 
+variables
+  R1,R2,R3: robotsT
+  RJ: jefe
+comenzar
+  AsignarArea(R1, Area1)
+  AsignarArea(R2, Area2)
+  AsignarArea(R3, Area3)
+  AsignarArea(RJ, AreaJ)
+  Iniciar(RJ, 1,1)  
+  Iniciar(R1, 2,1)
+  Iniciar(R2, 7,1)
+  Iniciar(R3, 12,1)
+fin

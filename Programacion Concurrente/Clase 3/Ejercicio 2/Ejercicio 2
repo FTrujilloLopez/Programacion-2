@@ -1,0 +1,62 @@
+programa Ejercicio1
+procesos
+  proceso juntarFlores(ES flores:numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor 
+      flores:= flores + 1
+  fin
+  proceso recorrerAvenida(ES flores:numero)
+  comenzar
+    flores:=0
+    repetir 9 
+      juntarFlores(flores)
+      mover
+    juntarFlores(flores)
+  fin
+areas
+  Area1: AreaP (1,1,1,10)
+  Area2: AreaP (2,11,2,20)
+  AreaJ: AreaP (2,1,2,1)
+robots
+  robot robotsT
+  variables 
+    flores,id:numero
+  comenzar
+    RecibirMensaje(id,RJ)
+    recorrerAvenida(flores)
+    EnviarMensaje(id,RJ)
+    EnviarMensaje(flores,RJ)
+  fin
+  robot jefe
+  variables
+    idRecibido,flores1,flores2,dif:numero
+  comenzar
+    EnviarMensaje(1,R1)
+    EnviarMensaje(2,R2)
+    
+    repetir 2
+      RecibirMensaje(idRecibido,*)
+      si(idRecibido = 1)
+        RecibirMensaje(flores1,R1)
+      sino 
+        RecibirMensaje(flores2,R2)
+    
+    si(flores1 > flores2)
+      dif:=flores1 - flores2
+    sino
+      dif:=flores2 - flores1
+     
+    Informar(dif) 
+  fin
+variables
+  R1,R2:robotsT
+  RJ:jefe
+comenzar
+  AsignarArea(R1, Area1)
+  AsignarArea(R2, Area2)
+  AsignarArea(RJ, AreaJ)
+  Iniciar(RJ, 2,1)
+  Iniciar(R1, 1,1)
+  Iniciar(R2, 2,11)
+fin

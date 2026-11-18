@@ -1,0 +1,331 @@
+programa ParcialConcurrente
+
+procesos
+  proceso juntarFlores(ES flores: numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      flores := flores + 1
+  fin
+
+  proceso depositarDeAUna(E flores: numero)
+  comenzar
+    repetir flores
+      si(HayFlorEnLaBolsa)
+        depositarFlor
+  fin
+
+  proceso recorrerTramo(E avIni: numero; E caIni: numero; E caTramo: numero; ES flores: numero)
+  comenzar
+    flores := 0
+    Pos(50, caTramo)
+    repetir 24
+      juntarFlores(flores)
+      mover
+    juntarFlores(flores)
+    Pos(avIni, caIni)
+  fin
+
+  proceso depositarEn100(E avIni: numero; E caIni: numero; E flores: numero)
+  comenzar
+    BloquearEsquina(1, 100)
+    Pos(1, 100)
+    depositarDeAUna(flores)
+    Pos(avIni, caIni)
+    LiberarEsquina(1, 100)
+  fin
+
+  proceso depositarFlorEsquina(E esquina: numero; E avActual: numero; E caActual: numero; ES totalEsq: numero)
+  comenzar
+    BloquearEsquina(50, esquina)
+    Pos(50, esquina)
+    si(~HayFlorEnLaEsquina)
+      depositarFlor
+      totalEsq := totalEsq + 1
+    Pos(avActual, caActual)
+    LiberarEsquina(50, esquina)
+  fin
+
+  proceso actualizarMaximos(E id: numero; E flores: numero; ES id1: numero; ES id2: numero; ES maxF1: numero; ES maxF2: numero)
+  comenzar
+    si(flores > maxF1)
+      id2 := id1
+      maxF2 := maxF1
+      id1 := id
+      maxF1 := flores
+    sino
+      si(flores > maxF2)
+        id2 := id
+        maxF2 := flores
+  fin
+
+  proceso repartirFlores(E flores: numero)
+  variables
+    tercio: numero
+  comenzar
+    tercio := flores / 3
+    Pos(2, 2)
+    depositarDeAUna(tercio)
+    Pos(2, 3)
+    depositarDeAUna(tercio)
+    Pos(2, 4)
+    depositarDeAUna(tercio)
+    si(HayFlorEnLaBolsa)
+      Pos(2, 2)
+      depositarFlor
+    si(HayFlorEnLaBolsa)
+      Pos(2, 3)
+      depositarFlor
+  fin
+
+  proceso enviarCantidadEsquinas(E id1: numero; E id2: numero)
+  comenzar
+    si(id1 = 1)
+      EnviarMensaje(10, A)
+    sino
+      si(id2 = 1)
+        EnviarMensaje(8, A)
+      sino
+        EnviarMensaje(7, A)
+
+    si(id1 = 2)
+      EnviarMensaje(10, B)
+    sino
+      si(id2 = 2)
+        EnviarMensaje(8, B)
+      sino
+        EnviarMensaje(7, B)
+
+    si(id1 = 3)
+      EnviarMensaje(10, C)
+    sino
+      si(id2 = 3)
+        EnviarMensaje(8, C)
+      sino
+        EnviarMensaje(7, C)
+  fin
+
+areas
+  Tramo1: AreaP (50,1,50,25)
+  Tramo2: AreaP (50,26,50,50)
+  Tramo3: AreaP (50,51,50,75)
+  TramoFinal: AreaPC (50,76,50,100)
+  BaseJ: AreaP (1,1,1,1)
+  BaseA: AreaP (1,2,1,2)
+  BaseB: AreaP (1,3,1,3)
+  BaseC: AreaP (1,4,1,4)
+  BaseCP: AreaPC (1,100,1,100)
+  Fuentes: AreaPC (2,2,2,4)
+
+robots
+  robot robot1
+  variables
+    id, flores, avActual, caActual, cantEsq, totalEsq, calle: numero
+  comenzar
+    totalEsq := 0
+    avActual := PosAv
+    caActual := PosCa
+    RecibirMensaje(id, jefe)
+
+    { Etapa 1: Tramo 1 a 25 }
+    recorrerTramo(avActual, caActual, 1, flores)
+    EnviarMensaje(V, B)
+    depositarEn100(avActual, caActual, flores)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(flores, jefe)
+
+    { Etapa 2: Esquinas al azar 76 a 100 }
+    RecibirMensaje(cantEsq, jefe)
+    mientras(totalEsq < cantEsq)
+      EnviarMensaje(id, jefe)
+      EnviarMensaje(F, jefe)
+      RecibirMensaje(calle, jefe)
+
+      si(~HayFlorEnLaBolsa)
+        Pos(2, 2)
+        si(HayFlorEnLaEsquina)
+          tomarFlor
+        Pos(avActual, caActual)
+
+      si(HayFlorEnLaBolsa)
+        depositarFlorEsquina(calle, avActual, caActual, totalEsq)
+
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(V, jefe)
+  fin
+
+  robot robot2
+  variables
+    id, flores, avActual, caActual, cantEsq, totalEsq, calle: numero
+    ok: boolean
+  comenzar
+    totalEsq := 0
+    avActual := PosAv
+    caActual := PosCa
+    RecibirMensaje(id, jefe)
+
+    { Etapa 1: Espera a A y hace tramo 26 a 50 }
+    RecibirMensaje(ok, A)
+    recorrerTramo(avActual, caActual, 26, flores)
+    EnviarMensaje(V, C)
+    depositarEn100(avActual, caActual, flores)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(flores, jefe)
+
+    { Etapa 2: Esquinas al azar 76 a 100 }
+    RecibirMensaje(cantEsq, jefe)
+    mientras(totalEsq < cantEsq)
+      EnviarMensaje(id, jefe)
+      EnviarMensaje(F, jefe)
+      RecibirMensaje(calle, jefe)
+
+      si(~HayFlorEnLaBolsa)
+        Pos(2, 3)
+        si(HayFlorEnLaEsquina)
+          tomarFlor
+        Pos(avActual, caActual)
+
+      si(HayFlorEnLaBolsa)
+        depositarFlorEsquina(calle, avActual, caActual, totalEsq)
+
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(V, jefe)
+  fin
+
+  robot robot3
+  variables
+    id, flores, avActual, caActual, cantEsq, totalEsq, calle: numero
+    ok: boolean
+  comenzar
+    totalEsq := 0
+    avActual := PosAv
+    caActual := PosCa
+    RecibirMensaje(id, jefe)
+
+    { Etapa 1: Espera a B y hace tramo 51 a 75 }
+    RecibirMensaje(ok, B)
+    recorrerTramo(avActual, caActual, 51, flores)
+    depositarEn100(avActual, caActual, flores)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(flores, jefe)
+
+    { Etapa 2: Esquinas al azar 76 a 100 }
+    RecibirMensaje(cantEsq, jefe)
+    mientras(totalEsq < cantEsq)
+      EnviarMensaje(id, jefe)
+      EnviarMensaje(F, jefe)
+      RecibirMensaje(calle, jefe)
+
+      si(~HayFlorEnLaBolsa)
+        Pos(2, 4)
+        si(HayFlorEnLaEsquina)
+          tomarFlor
+        Pos(avActual, caActual)
+
+      si(HayFlorEnLaBolsa)
+        depositarFlorEsquina(calle, avActual, caActual, totalEsq)
+
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(V, jefe)
+  fin
+
+  robot robotJefe
+  variables
+    id, id1, id2, maxF1, maxF2, flores, cantFlores, calle, terminados, avIni, caIni: numero
+    termine: boolean
+  comenzar
+    avIni := PosAv
+    caIni := PosCa
+    maxF1 := -1
+    maxF2 := -1
+    id1 := 0
+    id2 := 0
+    flores := 0
+
+    EnviarMensaje(1, A)
+    EnviarMensaje(2, B)
+    EnviarMensaje(3, C)
+
+    { Recibe resultados de la Etapa 1 }
+    repetir 3
+      RecibirMensaje(id, *)
+      si(id = 1)
+        RecibirMensaje(cantFlores, A)
+      sino
+        si(id = 2)
+          RecibirMensaje(cantFlores, B)
+        sino
+          RecibirMensaje(cantFlores, C)
+      actualizarMaximos(id, cantFlores, id1, id2, maxF1, maxF2)
+
+    Informar(id1)
+    Informar(id2)
+
+    { Junta de (1,100) y reparte en (2,2), (2,3) y (2,4) }
+    Pos(1, 100)
+    juntarFlores(flores)
+    repartirFlores(flores)
+    Pos(avIni, caIni)
+
+    { Envía cuotas según el podio }
+    enviarCantidadEsquinas(id1, id2)
+
+    { Atiende pedidos de la Etapa 2 }
+    terminados := 0
+    mientras(terminados < 3)
+      RecibirMensaje(id, *)
+      si(id = 1)
+        RecibirMensaje(termine, A)
+        si(termine)
+          terminados := terminados + 1
+        sino
+          Random(calle, 76, 100)
+          EnviarMensaje(calle, A)
+      sino
+        si(id = 2)
+          RecibirMensaje(termine, B)
+          si(termine)
+            terminados := terminados + 1
+          sino
+            Random(calle, 76, 100)
+            EnviarMensaje(calle, B)
+        sino
+          RecibirMensaje(termine, C)
+          si(termine)
+            terminados := terminados + 1
+          sino
+            Random(calle, 76, 100)
+            EnviarMensaje(calle, C)
+  fin
+
+variables
+  A: robot1
+  B: robot2
+  C: robot3
+  jefe: robotJefe
+
+comenzar
+  AsignarArea(A, Tramo1)
+  AsignarArea(B, Tramo2)
+  AsignarArea(C, Tramo3)
+  AsignarArea(A, TramoFinal)
+  AsignarArea(B, TramoFinal)
+  AsignarArea(C, TramoFinal)
+  AsignarArea(jefe, BaseJ)
+  AsignarArea(A, BaseA)
+  AsignarArea(B, BaseB)
+  AsignarArea(C, BaseC)
+  AsignarArea(jefe, BaseCP)
+  AsignarArea(A, BaseCP)
+  AsignarArea(B, BaseCP)
+  AsignarArea(C, BaseCP)
+  AsignarArea(jefe, Fuentes)
+  AsignarArea(A, Fuentes)
+  AsignarArea(B, Fuentes)
+  AsignarArea(C, Fuentes)
+
+  Iniciar(jefe, 1, 1)
+  Iniciar(A, 1, 2)
+  Iniciar(B, 1, 3)
+  Iniciar(C, 1, 4)
+fin

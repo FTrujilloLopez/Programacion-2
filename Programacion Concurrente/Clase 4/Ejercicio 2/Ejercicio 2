@@ -1,0 +1,126 @@
+programa Ejercicio2
+procesos
+  proceso limpiarFlores(ES flores:numero) 
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      flores:= flores + 1
+  fin
+  proceso limpiarPapeles(ES papeles:numero)
+  comenzar
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+      papeles:= papeles + 1
+  fin
+  
+  proceso escalonFlores(E tamano:numero;ES flores:numero)
+  comenzar
+    repetir tamano 
+      mover 
+    limpiarFlores(flores)
+    derecha
+    repetir tamano 
+      mover
+    limpiarFlores(flores)
+    repetir 3
+      derecha
+  fin
+ 
+  proceso escalonPapeles(E tamano:numero;ES papeles:numero)
+  comenzar
+    repetir tamano
+      mover
+    limpiarPapeles(papeles)
+    repetir 3 
+      derecha 
+    repetir tamano
+      mover
+    limpiarPapeles(papeles)
+    derecha
+  fin
+areas
+  Area1: AreaP(1,1,15,30)
+  Area2: AreaP(17,1,31,30)
+  PuntoC: AreaPC(16,16,16,16)
+  BaseJ: AreaP(16,1,16,1)
+robots
+  robot robot1
+  variables
+    flores,tamano,id:numero
+  comenzar
+    flores:= 0
+    RecibirMensaje(id,RJ)
+    tamano:=5
+    limpiarFlores(flores)
+    repetir 4
+      escalonFlores(tamano,flores)
+      tamano:= tamano - 1  
+    mover 
+    derecha
+    limpiarFlores(flores)
+    BloquearEsquina(16,16)
+    mover
+    limpiarFlores(flores)
+    EnviarMensaje(id,RJ)
+    repetir 2 
+      derecha
+    mover 
+    LiberarEsquina(16,16)
+    tamano:= 2
+    repetir 4 
+      escalonFlores(tamano,flores)
+      tamano:= tamano + 1 
+    Informar(flores)
+  fin
+  robot robot2
+  variables
+    id,papeles,tamano:numero
+  comenzar
+    papeles:= 0
+    RecibirMensaje(id,RJ)
+    tamano:=5
+    limpiarPapeles(papeles)
+    repetir 4
+      escalonPapeles(tamano,papeles)
+      tamano:= tamano - 1  
+    mover 
+    repetir 3 
+      derecha
+    limpiarPapeles(papeles)
+    BloquearEsquina(16,16)
+    mover
+    limpiarPapeles(papeles)
+    EnviarMensaje(id,RJ)
+    repetir 2 
+      derecha
+    mover 
+    LiberarEsquina(16,16)
+    tamano:= 2
+    repetir 4 
+      escalonPapeles(tamano,papeles)
+      tamano:= tamano + 1 
+    Informar(papeles)
+  fin
+  robot jefe
+  variables
+    id:numero
+  comenzar
+    EnviarMensaje(1,R1)
+    EnviarMensaje(2,R2)
+    RecibirMensaje(id,*)
+    Informar(id) 
+  fin
+variables
+  R1: robot1 
+  R2: robot2
+  RJ: jefe
+comenzar
+  AsignarArea(R1, Area1)
+  AsignarArea(R2, Area2)
+  AsignarArea(R1, PuntoC)
+  AsignarArea(R2, PuntoC)
+  AsignarArea(RJ, BaseJ)
+  Iniciar(R1, 1,1)
+  Iniciar(R2, 31,1)
+  Iniciar(RJ, 16,1)
+fin

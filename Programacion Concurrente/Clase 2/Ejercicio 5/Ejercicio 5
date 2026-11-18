@@ -1,0 +1,100 @@
+programa Ejercicio5
+procesos
+  proceso limpiarFloresCalle(E esquinas:numero)
+  comenzar
+    repetir esquinas
+      mientras(HayFlorEnLaEsquina)
+        tomarFlor
+      mover       
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor  
+  fin
+  
+  proceso depositarFlores
+  comenzar
+    mientras(HayFlorEnLaBolsa)
+      depositarFlor
+  fin
+  
+  proceso limpiarPapelesAvenida(E esquinas:numero)
+  comenzar
+    repetir esquinas
+      mientras(HayPapelEnLaEsquina)
+        tomarPapel
+      mover  
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+  fin
+  
+  proceso depositarPapeles
+  comenzar
+    mientras(HayPapelEnLaBolsa)
+      depositarPapel
+  fin
+areas
+  Area1A: AreaP (1,75,15,75)
+  Area1B: AreaP (1,80,15,80)
+  Area2A: AreaP (75,81,75,100)
+  Area2B: AreaP (80,81,80,100)
+  Area3A: AreaP (71,15,100,15)
+  Area3B: AreaP (71,10,100,10)
+  Area4A: AreaP (10,1,10,10)
+  Area4B: AreaP (15,1,15,10)
+robots
+  robot robot1
+  comenzar
+    derecha
+    limpiarFloresCalle(14)
+    depositarFlores
+    Pos(1,80)
+    limpiarFloresCalle(14)
+    depositarFlores
+  fin
+  robot robot2
+  comenzar
+    limpiarPapelesAvenida(19)
+    Pos(75,81)
+    depositarPapeles
+    Pos(80,81)
+    limpiarPapelesAvenida(19)
+    Pos(80,81)
+    depositarPapeles
+  fin
+  robot robot3
+  comenzar
+    derecha
+    limpiarFloresCalle(29)
+    depositarFlores
+    Pos(71,15)
+    limpiarFloresCalle(29)
+    depositarFlores
+  fin
+  robot robot4
+  comenzar
+    limpiarPapelesAvenida(9)
+    Pos(10,1)
+    depositarPapeles
+    Pos(15,1)
+    limpiarPapelesAvenida(9)
+    Pos(15,1)
+    depositarPapeles
+  fin
+variables
+  R1: robot1
+  R2: robot2 
+  R3: robot3
+  R4: robot4
+comenzar
+  AsignarArea(R1,Area1A)
+  AsignarArea(R2,Area2A)
+  AsignarArea(R3,Area3A)
+  AsignarArea(R4,Area4A)
+  AsignarArea(R1,Area1B)
+  AsignarArea(R2,Area2B)
+  AsignarArea(R3,Area3B)
+  AsignarArea(R4,Area4B)
+  Iniciar(R1,1,75)
+  Iniciar(R2,75,81)
+  Iniciar(R3,71,10)
+  Iniciar(R4,10,1)
+fin
