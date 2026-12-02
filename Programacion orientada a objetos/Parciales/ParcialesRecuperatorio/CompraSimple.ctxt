@@ -1,0 +1,21 @@
+#BlueJ class context
+#Mon Nov 30 12:15:11 ART 2026
+comment0.target=CompraSimple
+comment1.params=numeroCompra categoria nombreEstadio fecha importe dni nombre apellido numeroAsiento
+comment1.target=CompraSimple(int, int, java.lang.String, Fecha, double, int, java.lang.String, java.lang.String, int)
+comment10.target=void aplicarPromocion()
+comment11.target=double importeTotal()
+comment12.target=java.lang.String toString()
+comment2.params=dni
+comment2.target=void setDni(int)
+comment3.params=nombre
+comment3.target=void setNombre(java.lang.String)
+comment4.params=apellido
+comment4.target=void setApellido(java.lang.String)
+comment5.params=numeroAsiento
+comment5.target=void setNumeroAsiento(int)
+comment6.target=int getDni()
+comment7.target=java.lang.String getNombre()
+comment8.target=java.lang.String getApellido()
+comment9.target=int getNumeroAsiento()
+numComments=13

@@ -1,0 +1,11 @@
+#BlueJ class context
+#Wed Dec 02 01:40:56 ART 2026
+comment0.target=Carrera
+comment1.params=lugar
+comment1.target=Carrera(java.lang.String)
+comment2.params=piloto
+comment2.target=void agregarPiloto(Piloto)
+comment3.target=java.lang.String getLugar()
+comment4.target=int totalPuntajeCarrera()
+comment5.target=java.lang.String toString()
+numComments=6

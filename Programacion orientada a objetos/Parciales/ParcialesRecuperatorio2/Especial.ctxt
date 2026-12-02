@@ -1,0 +1,10 @@
+#BlueJ class context
+#Tue Dec 01 15:50:24 ART 2026
+comment0.target=Especial
+comment1.params=codigoE codigoJ seleccion nombreApellido fecha
+comment1.target=Especial(int, int, java.lang.String, java.lang.String, Fecha)
+comment2.params=datosClub
+comment2.target=void agregarClub(Estadistica)
+comment3.target=boolean getRendimiento()
+comment4.target=java.lang.String toString()
+numComments=5

@@ -1,0 +1,9 @@
+#BlueJ class context
+#Tue Dec 01 15:24:10 ART 2026
+comment0.target=Album
+comment1.target=Album()
+comment2.params=fig
+comment2.target=void agregarFigurita(Figurita)
+comment3.target=java.lang.String obtenerMejorSeleccion()
+comment4.target=java.lang.String toString()
+numComments=5

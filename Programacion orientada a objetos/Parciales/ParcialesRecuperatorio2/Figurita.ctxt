@@ -1,0 +1,13 @@
+#BlueJ class context
+#Tue Dec 01 15:49:08 ART 2026
+comment0.target=Figurita
+comment1.params=codigoE codigoJ seleccion nombreApellido fecha
+comment1.target=Figurita(int, int, java.lang.String, java.lang.String, Fecha)
+comment2.target=int getCodigoE()
+comment3.target=int getCodigoJ()
+comment4.target=java.lang.String getSeleccion()
+comment5.target=java.lang.String getNombreApellido()
+comment6.target=Fecha getFecha()
+comment7.target=boolean getRendimiento()
+comment8.target=java.lang.String toString()
+numComments=9

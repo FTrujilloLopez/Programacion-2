@@ -1,0 +1,11 @@
+#BlueJ class context
+#Mon Nov 30 11:41:27 ART 2026
+comment0.target=Fecha
+comment1.params=dia mes anio
+comment1.target=Fecha(int, int, int)
+comment2.target=int getDia()
+comment3.target=int getMes()
+comment4.target=int getAnio()
+comment5.target=boolean esFaseDeGrupos()
+comment6.target=java.lang.String toString()
+numComments=7

@@ -1,0 +1,10 @@
+#BlueJ class context
+#Tue Dec 01 15:24:10 ART 2026
+comment0.target=Estadistica
+comment1.params=nombreClub goles anioIngreso
+comment1.target=Estadistica(java.lang.String, int, int)
+comment2.target=java.lang.String getNombreClub()
+comment3.target=int getGoles()
+comment4.target=int getAnioIngreso()
+comment5.target=java.lang.String toString()
+numComments=6

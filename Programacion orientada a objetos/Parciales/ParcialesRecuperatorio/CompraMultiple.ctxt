@@ -1,0 +1,13 @@
+#BlueJ class context
+#Mon Nov 30 12:15:11 ART 2026
+comment0.target=CompraMultiple
+comment1.params=numeroCompra categoria nombreEstadio fecha importe
+comment1.target=CompraMultiple(int, int, java.lang.String, Fecha, double)
+comment2.params=gratis
+comment2.target=void setGratis(int)
+comment3.target=int getGratis()
+comment4.params=asiento
+comment4.target=void agregarAsiento(int)
+comment5.target=void aplicarPromocion()
+comment6.target=java.lang.String toString()
+numComments=7

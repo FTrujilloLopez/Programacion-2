@@ -1,0 +1,9 @@
+#BlueJ class context
+#Wed Dec 02 01:30:12 ART 2026
+comment0.target=Tiempo
+comment1.params=hora minutos
+comment1.target=Tiempo(int, int)
+comment2.target=int getHora()
+comment3.target=int getMinutos()
+comment4.target=java.lang.String toString()
+numComments=5

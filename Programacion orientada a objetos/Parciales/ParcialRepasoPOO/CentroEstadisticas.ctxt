@@ -1,0 +1,9 @@
+#BlueJ class context
+#Wed Dec 02 01:40:56 ART 2026
+comment0.target=CentroEstadisticas
+comment1.target=CentroEstadisticas()
+comment2.params=carrera
+comment2.target=void agregarCarrera(Carrera)
+comment3.target=int puntajesCarreras()
+comment4.target=java.lang.String toString()
+numComments=5

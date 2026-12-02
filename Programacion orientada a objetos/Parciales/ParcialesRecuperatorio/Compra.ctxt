@@ -1,0 +1,23 @@
+#BlueJ class context
+#Mon Nov 30 12:02:26 ART 2026
+comment0.target=Compra
+comment1.params=numeroCompra categoria nombreEstadio fecha importe
+comment1.target=Compra(int, int, java.lang.String, Fecha, double)
+comment10.target=Fecha getFecha()
+comment11.target=double getImporte()
+comment12.target=void aplicarPromocion()
+comment13.target=java.lang.String toString()
+comment2.params=numeroCompra
+comment2.target=void setNumeroCompra(int)
+comment3.params=categoria
+comment3.target=void setCategoria(int)
+comment4.params=nombreEstadio
+comment4.target=void setNombreEstadio(java.lang.String)
+comment5.params=fecha
+comment5.target=void fecha(Fecha)
+comment6.params=importe
+comment6.target=void setImporte(double)
+comment7.target=int getNumeroCompra()
+comment8.target=int getCategoria()
+comment9.target=java.lang.String getNombreEstadio()
+numComments=14

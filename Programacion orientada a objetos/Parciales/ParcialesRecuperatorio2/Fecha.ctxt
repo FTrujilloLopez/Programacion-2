@@ -1,0 +1,8 @@
+#BlueJ class context
+#Tue Dec 01 15:24:10 ART 2026
+comment0.target=Fecha
+comment1.params=dia mes anio
+comment1.target=Fecha(int, int, int)
+comment2.target=java.lang.String toString()
+comment3.target=int getEdad()
+numComments=4

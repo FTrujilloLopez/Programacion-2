@@ -1,0 +1,10 @@
+#BlueJ class context
+#Tue Dec 01 15:49:48 ART 2026
+comment0.target=Estandar
+comment1.params=codigoE codigoJ seleccion nombreApellido fecha peso altura
+comment1.target=Estandar(int, int, java.lang.String, java.lang.String, Fecha, double, double)
+comment2.target=double getPeso()
+comment3.target=double getAltura()
+comment4.target=boolean getRendimiento()
+comment5.target=java.lang.String toString()
+numComments=6
